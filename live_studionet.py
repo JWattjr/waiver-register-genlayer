@@ -237,30 +237,37 @@ def main() -> None:
     initial_summary = parse_summary(initial_summary_raw)
     if initial_summary != {"order_id": "41", "uses_remaining": 1, "waiver_revision": 1}:
         raise SystemExit(f"Unexpected initial live state: {initial_summary}; no write was sent.")
-    if ("id: 'TIMELINESS'" not in initial_summary_raw or "id: 'INSPECTION'" not in initial_summary_raw
-            or initial_summary_raw.count("enforceable: true") != 2):
-        raise SystemExit("The initial view did not show both obligations enforceable; no write was sent.")
-    manifest["initial_live_state"] = {
-        "summary": initial_summary,
-        "obligations": [
-            {"id": "TIMELINESS", "enforceable": True},
-            {"id": "INSPECTION", "enforceable": True},
-        ],
-    }
+    if "id: 'TIMELINESS'" not in initial_summary_raw or "id: 'INSPECTION'" not in initial_summary_raw:
+        raise SystemExit("The initial summary did not show both frozen obligations; no write was sent.")
+    manifest["initial_live_state"] = {"summary": initial_summary}
     save_manifest(manifest)
 
     try:
         # The supplier opens immutable shared facts, then the buyer confirms the exact text.
         submit_write(manifest, address, "open_incident", "open_incident", SUPPLIER_ACCOUNT,
-                     SUPPLIER, [INCIDENT, FACTS])
+                     SUPPLIER, [INCIDENT, FACTS, "1"])
         submit_write(manifest, address, "confirm_incident", "confirm_incident", BUYER_ACCOUNT,
-                     BUYER, [INCIDENT, FACTS])
+                     BUYER, [INCIDENT, FACTS, "1"])
+        initial_obligations = {
+            "timeliness_enforceable": parse_bool(read_call(address, "is_obligation_enforceable", [INCIDENT, "TIMELINESS"])),
+            "inspection_enforceable": parse_bool(read_call(address, "is_obligation_enforceable", [INCIDENT, "INSPECTION"])),
+        }
+        if not all(initial_obligations.values()):
+            raise RuntimeError("A confirmed incident did not begin with both obligations enforceable.")
+        manifest["initial_live_state"].update({
+            "incident_id": INCIDENT,
+            "obligations": [
+                {"id": "TIMELINESS", "enforceable": initial_obligations["timeliness_enforceable"]},
+                {"id": "INSPECTION", "enforceable": initial_obligations["inspection_enforceable"]},
+            ],
+        })
+        save_manifest(manifest)
         submit_write(manifest, address, "file_inspection_claim", "file_claim", SUPPLIER_ACCOUNT,
                      SUPPLIER, ["inspection-claim", INCIDENT, '"41"', "INSPECTION",
-                                "Inspection paperwork was not supplied.", "1"])
+                                "Inspection paperwork was not supplied."])
         submit_write(manifest, address, "file_timeliness_claim", "file_claim", SUPPLIER_ACCOUNT,
                      SUPPLIER, ["timeliness-claim", INCIDENT, '"41"', "TIMELINESS",
-                                "The courier shifted pickup to a later slot; delivery arrived one day behind schedule.", "1"])
+                                "The courier shifted pickup to a later slot; delivery arrived one day behind schedule."])
 
         inspection = manifest["live_scenarios"]["inspection_out_of_scope"]
         inspection["before_read"] = state_snapshot(address, INCIDENT, "inspection-claim")
@@ -295,12 +302,12 @@ def main() -> None:
 
         # A separate qualifying incident cannot reuse the exhausted exception.
         submit_write(manifest, address, "open_later_incident", "open_incident", SUPPLIER_ACCOUNT,
-                     SUPPLIER, [LATER_INCIDENT, LATER_FACTS])
+                     SUPPLIER, [LATER_INCIDENT, LATER_FACTS, "1"])
         submit_write(manifest, address, "confirm_later_incident", "confirm_incident", BUYER_ACCOUNT,
-                     BUYER, [LATER_INCIDENT, LATER_FACTS])
+                     BUYER, [LATER_INCIDENT, LATER_FACTS, "1"])
         submit_write(manifest, address, "file_later_claim", "file_claim", SUPPLIER_ACCOUNT,
                      SUPPLIER, ["later-qualifying-claim", LATER_INCIDENT, '"41"', "TIMELINESS",
-                                "The courier rescheduled pickup and the delivery arrived one day late.", "1"])
+                                "The courier rescheduled pickup and the delivery arrived one day late."])
         exhausted = manifest["live_scenarios"]["later_delivery_exhausted_use"]
         exhausted["before_read"] = state_snapshot(address, LATER_INCIDENT, "later-qualifying-claim")
         if exhausted["before_read"]["summary"]["uses_remaining"] != 0:

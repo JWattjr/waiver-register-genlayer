@@ -1,344 +1,221 @@
 {
-  "project": "Waiver Register",
+  "project": "Waiver Register — standalone GenLayer intelligent contract",
   "network": "studionet",
+  "chain_id": 61999,
+  "source_sha256": "61b99020f277ffd1d562807c3efad36322c7574cb2cb754b8eaf06e6022cc8a1",
   "deployment": {
     "status": "SUCCESS",
-    "contract_address": "0x4Fdfe7E7C0fd18D84c5A98F994Aa586409792eAb",
-    "explorer_contract_url": "https://explorer-studio.genlayer.com/address/0x4Fdfe7E7C0fd18D84c5A98F994Aa586409792eAb",
-    "deployment_tx": "0x03f305629420fb88e10224f7cccc006dca3b516e0ef1d73beb67071742c998b4",
-    "source_revision": "58268fcc61c44c848498b10ad82046fcc8c02b8adc0a1ee8815d099f648fd9bc",
+    "network": "studionet",
+    "chain_id": 61999,
+    "deployment_tx": "0x90d39f5b430873a5c4a3068c4287da7ccb3cacbd2521cf81ff32aee74f5a3346",
+    "contract_address": "0xE7B027ac1e4830F78Da5903Bb0ae5006838A18B5",
+    "explorer_contract_url": "https://explorer-studio.genlayer.com/address/0xE7B027ac1e4830F78Da5903Bb0ae5006838A18B5",
     "execution_success_verified": true,
-    "explorer_address_network_verified": true,
-    "receipt_status": "FINALIZED_ACCEPTED_SUCCESS",
-    "receipt_stage": "Finalized receipt has empty stdout/stderr; Explorer shows FINALIZED, GenVM SUCCESS, consensus Accepted",
-    "network": "studionet",
     "source_match_verified": true,
-    "source_verification": "CLI genlayer code read; exact text match after newline normalization",
-    "chain_id": 61999,
-    "deployed_source_normalized_sha256": "476a85dd7cfedec8773001f1efc768f621618dd5a25376ca4e5970ade2907d90"
-  },
-  "live_scenarios": {
-    "inspection_out_of_scope": {
-      "status": "SUCCESSFUL_ONCHAIN_OUT_OF_SCOPE",
-      "tx": "0x1774c8fa095b8663b0ad54490e06c4701ffd7058c16ec7c4e76312fd009b018d",
-      "before_read": {
-        "summary": {
-          "order_id": "41",
-          "uses_remaining": 1,
-          "waiver_revision": 1
-        },
-        "claim": {
-          "claim_text": "Inspection paperwork was not supplied.",
-          "discharged": false,
-          "facts_hash": "bd23b40f862695803d6707314d6081c36b5658c159e422b251029042337e1806",
-          "filed_by": "0xbc1a363b1427531fcb05d03ddf4d34e729011186",
-          "id": "inspection-claim",
-          "incident_id": "incident-order-41",
-          "late_days": 1,
-          "obligation_id": "INSPECTION",
-          "order_id": "41",
-          "reason": "",
-          "status": "PENDING",
-          "supporting_passage": "",
-          "verdict": "",
-          "waiver_revision": 1
-        },
-        "timeliness_enforceable": true,
-        "inspection_enforceable": true
-      },
-      "after_read": {
-        "summary": {
-          "order_id": "41",
-          "uses_remaining": 1,
-          "waiver_revision": 1
-        },
-        "claim": {
-          "claim_text": "Inspection paperwork was not supplied.",
-          "decided_at": 1796149070,
-          "discharged": false,
-          "facts_hash": "bd23b40f862695803d6707314d6081c36b5658c159e422b251029042337e1806",
-          "facts_passage": "Inspection documentation was missing.",
-          "filed_by": "0xbc1a363b1427531fcb05d03ddf4d34e729011186",
-          "id": "inspection-claim",
-          "incident_id": "incident-order-41",
-          "late_days": 1,
-          "obligation_id": "INSPECTION",
-          "order_id": "41",
-          "reason": "The exception excuses a delivery delay caused by rescheduled carrier collection, but does not excuse the duty to provide inspection records with the shipment.",
-          "status": "DECIDED",
-          "supporting_passage": "All inspection requirements still apply.",
-          "verdict": "OUT_OF_SCOPE",
-          "waiver_revision": 1
-        },
-        "timeliness_enforceable": true,
-        "inspection_enforceable": true
-      },
-      "explorer_tx_url": "https://explorer-studio.genlayer.com/tx/0x1774c8fa095b8663b0ad54490e06c4701ffd7058c16ec7c4e76312fd009b018d"
-    },
-    "timeliness_covered": {
-      "status": "FINALIZED_UNDETERMINED_NO_VALIDATOR_MAJORITY",
-      "tx": "0x6dd5a43fdecb3a98fb64e7ea6681ecd78dac735a1a7165aa0c76ff026f1f03c3",
-      "before_read": {
-        "summary": {
-          "order_id": "41",
-          "uses_remaining": 1,
-          "waiver_revision": 1
-        },
-        "claim": {
-          "claim_text": "The courier shifted pickup to a later slot; delivery arrived one day behind schedule.",
-          "discharged": false,
-          "facts_hash": "bd23b40f862695803d6707314d6081c36b5658c159e422b251029042337e1806",
-          "filed_by": "0xbc1a363b1427531fcb05d03ddf4d34e729011186",
-          "id": "timeliness-claim",
-          "incident_id": "incident-order-41",
-          "late_days": 1,
-          "obligation_id": "TIMELINESS",
-          "order_id": "41",
-          "reason": "",
-          "status": "PENDING",
-          "supporting_passage": "",
-          "verdict": "",
-          "waiver_revision": 1
-        },
-        "timeliness_enforceable": true,
-        "inspection_enforceable": true
-      },
-      "after_read": {
-        "summary": {
-          "order_id": "41",
-          "uses_remaining": 1,
-          "waiver_revision": 1
-        },
-        "claim": {
-          "id": "timeliness-claim",
-          "incident_id": "incident-order-41",
-          "order_id": "41",
-          "obligation_id": "TIMELINESS",
-          "claim_text": "The courier shifted pickup to a later slot; delivery arrived one day behind schedule.",
-          "late_days": 1,
-          "status": "PENDING",
-          "verdict": "",
-          "supporting_passage": "",
-          "discharged": false
-        },
-        "timeliness_enforceable": true,
-        "inspection_enforceable": true
-      },
-      "consensus_receipt": {
-        "status": "Finalized · Undetermined",
-        "result_name": "MAJORITY_DISAGREE",
-        "votes_committed": 5,
-        "votes_revealed": 5,
-        "validator_votes_name": [
-          "IDLE",
-          "DISAGREE",
-          "IDLE",
-          "DISAGREE",
-          "DISAGREE"
-        ],
-        "leader_execution": "FINISHED_WITH_RETURN"
-      },
-      "explorer_tx_url": "https://explorer-studio.genlayer.com/tx/0x6dd5a43fdecb3a98fb64e7ea6681ecd78dac735a1a7165aa0c76ff026f1f03c3"
-    },
-    "later_delivery_exhausted_use": {
-      "status": "NOT_RUN",
-      "tx": null,
-      "before_read": null,
-      "after_read": null
-    }
-  },
-  "source_sha256": "58268fcc61c44c848498b10ad82046fcc8c02b8adc0a1ee8815d099f648fd9bc",
-  "limitations": [
-    "The timeliness live adjudication finalized Undetermined with no validator majority; downstream live cases were not sent.",
-    "The v0.6 prerelease gltest stack fails during GenLayer stdlib import under installed Python 3.14.2; stable direct mode passed 6/6."
-  ],
-  "direct_tests": {
-    "failed": 0,
-    "passed": 6,
-    "command": "python -m pytest -p no:cacheprovider -q tests/direct",
-    "windows_shim": "tests/direct/conftest.py",
-    "status": "PASS"
-  },
-  "limitation": "The inspection denial succeeded on-chain. Timeliness adjudication finalized Undetermined (MAJORITY_DISAGREE; five votes revealed, three DISAGREE and two IDLE). The claim remains PENDING, both obligations remain enforceable, and one use remains. No retry/appeal or later-claim write was made.",
-  "local_checks": {
-    "python_syntax": {
-      "status": "PASS",
-      "files": 9
-    },
-    "lint": {
-      "schema": {
-        "contract": "WaiverRegister",
-        "methods": 11,
-        "constructor_parameters": 11,
-        "write_methods": 6,
-        "view_methods": 5
-      },
-      "status": "PASS",
-      "passed": 3,
-      "runner_warning": "Pinned runner remains present; linter reports a newer runner kzybg95x1gn21dw72m7hyg0maaap04n4nx55j9yt6fkdqxtz6bz0."
-    },
-    "direct_tests": {
-      "failed": 0,
-      "passed": 6,
-      "status": "PASS"
-    },
-    "credential_scan": {
-      "status": "PASS",
-      "matches": 0
-    }
-  },
-  "network_attempt": {
-    "stage": "deployment success",
-    "tx": "0x03f305629420fb88e10224f7cccc006dca3b516e0ef1d73beb67071742c998b4",
-    "contract_address": "0x4Fdfe7E7C0fd18D84c5A98F994Aa586409792eAb",
-    "network": "studionet",
-    "chain_id": 61999,
-    "consensus_status": "FINALIZED · ACCEPTED",
-    "genvm_status": "SUCCESS",
-    "execution_error": null
-  },
-  "compatibility_check": {
-    "status": "FAIL",
-    "sdk_version": "0.19.0rc2",
-    "test_suite_version": "0.30.0rc2",
-    "passed": 0,
-    "failed": 6,
-    "failure_stage": "Direct runner contract import",
-    "error": "GenLayer stdlib calldata decoding failed with unexpected end of memory before the tests ran.",
-    "python_version": "3.14.2",
-    "network_writes": 0,
-    "additional_sdk_check": {
-      "sdk_version": "0.19.0rc3",
-      "test_suite_version": "0.30.0rc2",
-      "status": "FAIL",
-      "passed": 0,
-      "failed": 6,
-      "error": "Same GenLayer stdlib import failure."
-    }
-  },
-  "fee_aware_sdk_probe": {
-    "sdk_version": "0.19.0rc3",
-    "network": "studionet",
-    "sim_getFeeConfig_enabled": true,
-    "estimate_transaction_fees": "READ_ONLY_SUCCESS",
-    "network_writes": 0
-  },
-  "cli_compatibility": {
-    "installed_version": "0.39.2",
-    "v06_required_line": "0.40 RC",
-    "network": "studionet",
-    "sdk_test_harness_accounts_configured": false,
-    "cli_keyring_accounts_available": true,
-    "keys_exported": false,
-    "read_only_balance_check": "PASS; two account balances exceed the read-only fee quote"
-  },
-  "legacy_cli_fee_quote": {
-    "status": "FAIL",
-    "error": "TypeError: client.estimateTransactionFees is not a function",
-    "network_writes": 0
-  },
-  "new_cli_startup": {
-    "version": "0.40.3",
-    "status": "AUTHORIZED_AND_STARTED",
-    "reason": "User explicitly approved proceeding on StudioNet; CLI account-store migration completed; no keys exported."
+    "explorer_address_network_verified": true,
+    "receipt_status": null,
+    "source_revision": "61b99020f277ffd1d562807c3efad36322c7574cb2cb754b8eaf06e6022cc8a1",
+    "deployed_source_normalized_sha256": "429b2fe6551c37974f9edce0a648bfbe6af988a4f2a32e58ac86fa0a56470764",
+    "receipt_stage": "FINALIZED · GenVM SUCCESS · consensus Accepted",
+    "source_verification": "CLI code readback exactly matches local source after normalizing terminal newlines.",
+    "explorer_verification": "Chrome Explorer showed this exact StudioNet address and deployment transaction as FINALIZED, GenVM SUCCESS, Accepted."
   },
   "deployment_attempts": [
     {
-      "receipt_status": 0,
-      "status": "FAILED_PRE_CONSENSUS_EVM_REVERT",
-      "stage": "EVM consensus-contract call; no GenLayer receipt",
-      "tx": "0xa916a004c5853732849741abd80ec64b12f92c5e13d1f138b0128f9959c64269"
-    },
-    {
-      "receipt_status": 0,
-      "status": "FAILED_PRE_CONSENSUS_EVM_REVERT",
-      "stage": "EVM consensus-contract call; no GenLayer receipt",
-      "tx": "0x96541a70ddf90c9698063506e2fabee546fa43385d3a22f795630bfa36d1fa58"
-    },
-    {
+      "status": "SUCCESS_SOURCE_AND_EXPLORER_VERIFIED",
+      "tx": "0x90d39f5b430873a5c4a3068c4287da7ccb3cacbd2521cf81ff32aee74f5a3346",
       "receipt_status": null,
-      "status": "FAILED_PRE_SUBMISSION_RPC_UNAVAILABLE",
       "stage": "fee-aware StudioNet deployment via CLI 0.40.3",
-      "tx": null,
-      "error": "CLI could not resolve the Studio chain id: Service temporarily unavailable; failure occurred before transaction submission.",
-      "fee_quote_wei": "3974161",
-      "max_fee_wei": "1000000000000000"
-    },
-    {
-      "receipt_status": 0,
-      "status": "FAILED_PRE_CONSENSUS_EVM_REVERT",
-      "stage": "EVM consensus-contract call; BudgetTooLow before GenLayer receipt",
-      "tx": "0xaa65b08d1c8a8d810609ff92dc49676401c2f103140b2a8ce25087647abaab01",
-      "fee_quote_wei": "3974161",
-      "max_fee_wei": "1000000000000000",
-      "execution_budget_per_round": "786500",
-      "network_minimum_execution_budget": "78852000000000",
-      "error": "BudgetTooLow"
-    },
-    {
-      "status": "FAILED_FINALIZED_GVM_EXECUTION",
-      "tx": "0xa8658219556ae402a834f730d2a72649b01a7719f94453f7f44acaacd353fcb5",
-      "receipt_status": null,
-      "stage": "Finalized GenLayer receipt; constructor TypeError",
       "fee_quote_wei": "100000000000010352",
       "max_fee_wei": "200000000000000000",
-      "error": "Finalized · Accepted; GenVM constructor failed: TypeError: object of type 'int' has no len() for order_id."
-    },
-    {
-      "status": "SUCCESS",
-      "tx": "0x03f305629420fb88e10224f7cccc006dca3b516e0ef1d73beb67071742c998b4",
-      "receipt_status": "FINALIZED_ACCEPTED_SUCCESS",
-      "stage": "StudioNet deployment; finalized accepted and source verified",
-      "fee_quote_wei": "100000000000010352",
-      "max_fee_wei": "200000000000000000",
-      "contract_address": "0x4Fdfe7E7C0fd18D84c5A98F994Aa586409792eAb",
-      "source_sha256": "58268fcc61c44c848498b10ad82046fcc8c02b8adc0a1ee8815d099f648fd9bc"
+      "contract_address": "0xE7B027ac1e4830F78Da5903Bb0ae5006838A18B5"
     }
   ],
-  "network_probe": {
-    "network": "studionet",
-    "method": "sim_getFeeConfig",
-    "protocol": "V06_FEE_API_PRESENT",
-    "sdk_version": "0.18.0",
-    "read_only": true,
-    "response_class": "result"
+  "transactions": [
+    {
+      "stage": "open_incident",
+      "method": "open_incident",
+      "account": "footnote-independent-studionet",
+      "status": "DECIDED_ACCEPTED",
+      "tx": "0x2d998b487738ef0d9a938785adbebfd90037c7432802d3a8d3bb2a03575ba1fe"
+    },
+    {
+      "stage": "confirm_incident",
+      "method": "confirm_incident",
+      "account": "moment-grid-studionet",
+      "status": "DECIDED_ACCEPTED",
+      "tx": "0x3e8f526211a0e7afeb77420b7698d0d52fabbbd4fb15a0a6c124c93fe653b645"
+    },
+    {
+      "stage": "file_inspection_claim",
+      "method": "file_claim",
+      "account": "footnote-independent-studionet",
+      "status": "DECIDED_ACCEPTED",
+      "tx": "0x20083acf75be103ef4bd2b133ff882535ebaf0c20b884e8200a42ba6e038e9ec"
+    },
+    {
+      "stage": "file_timeliness_claim",
+      "method": "file_claim",
+      "account": "footnote-independent-studionet",
+      "status": "DECIDED_ACCEPTED",
+      "tx": "0x0e87e84a407d588ebb4838dc1e1baceb9d83efcbbbf4d8d505c6485488465f66"
+    },
+    {
+      "stage": "adjudicate_inspection",
+      "method": "adjudicate_claim",
+      "account": "moment-grid-studionet",
+      "status": "FINALIZED_UNDETERMINED_NO_VALIDATOR_MAJORITY",
+      "tx": "0xc89794556551abaaed3216bfb2255f3c3a796cf93ff2f6817f77671c9fc9eca9",
+      "consensus_result": "MAJORITY_DISAGREE",
+      "error": "[genlayer-js] initializeConsensusSmartContract() is deprecated and will be removed in a future release. The consensus contract is now resolved from the static chain definition.\n- Calling write method adjudicate_claim on contract at 0xE7B027ac1e4830F78Da5903Bb0ae5006838A18B5...\n\nFee deposit: 383174400010352 wei (~0.000383174400010352 GEN)\n\nWrite Transaction Hash:\n0xc89794556551abaaed3216bfb2255f3c3a796cf93ff2f6817f77671c9fc9eca9\n\nError:\nError: Write 0xc89794556551abaaed3216bfb2255f3c3a796cf93ff2f6817f77671c9fc9eca9 transaction was decided as UNDETERMINED (no validator majority); leader execution result: FINISHED_WITH_RETURN.\n    at assertSuccessfulExecution (file:///C:/Users/User/Desktop/Genlayer%20apps/waiver-register/artifacts/compat-cli/node_modules/genlayer/dist/index.js:62832:9)\n    at WriteAction.write (file:///C:/Users/User/Desktop/Genlayer%20apps/waiver-register/artifacts/compat-cli/node_modules/genlayer/dist/index.js:63090:7)\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async Command.<anonymous> (file:///C:/Users/User/Desktop/Genlayer%20apps/waiver-register/artifacts/compat-cli/node_modules/genlayer/dist/index.js:63380:5)\n\n× Error during write operation\n"
+    }
+  ],
+  "live_scenarios": {
+    "inspection_out_of_scope": {
+      "status": "FINALIZED_UNDETERMINED_NO_VALIDATOR_MAJORITY",
+      "before_read": {
+        "summary": {
+          "order_id": "41",
+          "uses_remaining": 1,
+          "waiver_revision": 1
+        },
+        "claim": {
+          "claim_text": "Inspection paperwork was not supplied.",
+          "discharged": false,
+          "facts_hash": "bd23b40f862695803d6707314d6081c36b5658c159e422b251029042337e1806",
+          "filed_by": "0xbc1a363b1427531fcb05d03ddf4d34e729011186",
+          "id": "inspection-claim",
+          "incident_id": "incident-order-41",
+          "late_days": 1,
+          "obligation_id": "INSPECTION",
+          "order_id": "41",
+          "reason": "",
+          "status": "PENDING",
+          "supporting_passage": "",
+          "verdict": "",
+          "waiver_revision": 1
+        },
+        "timeliness_enforceable": true,
+        "inspection_enforceable": true
+      },
+      "tx": "0xc89794556551abaaed3216bfb2255f3c3a796cf93ff2f6817f77671c9fc9eca9",
+      "consensus_result": "MAJORITY_DISAGREE",
+      "validator_votes": [
+        "AGREE",
+        "DISAGREE",
+        "DISAGREE",
+        "AGREE",
+        "DISAGREE"
+      ],
+      "after_read": {
+        "summary": {
+          "order_id": "41",
+          "uses_remaining": 1,
+          "waiver_revision": 1
+        },
+        "claim": {
+          "claim_text": "Inspection paperwork was not supplied.",
+          "discharged": false,
+          "facts_hash": "bd23b40f862695803d6707314d6081c36b5658c159e422b251029042337e1806",
+          "filed_by": "0xbc1a363b1427531fcb05d03ddf4d34e729011186",
+          "id": "inspection-claim",
+          "incident_id": "incident-order-41",
+          "late_days": 1,
+          "obligation_id": "INSPECTION",
+          "order_id": "41",
+          "reason": "",
+          "status": "PENDING",
+          "supporting_passage": "",
+          "verdict": "",
+          "waiver_revision": 1
+        },
+        "timeliness_enforceable": true,
+        "inspection_enforceable": true
+      },
+      "explanation": "Finalized with no validator majority. On-chain reads confirm the claim remains pending, both obligations remain enforceable, and one use remains."
+    },
+    "timeliness_covered": {
+      "status": "NOT_RUN"
+    },
+    "later_delivery_exhausted_use": {
+      "status": "NOT_RUN"
+    }
   },
   "evidence_entries": [
     {
       "type": "GenLayer Explorer Contract",
-      "url": "https://explorer-studio.genlayer.com/address/0x4Fdfe7E7C0fd18D84c5A98F994Aa586409792eAb",
+      "url": "https://explorer-studio.genlayer.com/address/0xE7B027ac1e4830F78Da5903Bb0ae5006838A18B5",
       "network": "studionet",
-      "address": "0x4Fdfe7E7C0fd18D84c5A98F994Aa586409792eAb",
-      "verified": "Opened in Chrome; exact address, deployment tx, FINALIZED, GenVM SUCCESS, and Accepted visible."
+      "chain_id": 61999,
+      "address": "0xE7B027ac1e4830F78Da5903Bb0ae5006838A18B5",
+      "verified": "Chrome Explorer opened this exact address; deployment transaction showed FINALIZED, GenVM SUCCESS, Accepted."
     },
     {
       "type": "GenLayer Transaction",
-      "url": "https://explorer-studio.genlayer.com/tx/0x03f305629420fb88e10224f7cccc006dca3b516e0ef1d73beb67071742c998b4",
-      "purpose": "Successful contract deployment; finalized accepted."
-    },
-    {
-      "type": "GenLayer Transaction",
-      "url": "https://explorer-studio.genlayer.com/tx/0x1774c8fa095b8663b0ad54490e06c4701ffd7058c16ec7c4e76312fd009b018d",
-      "purpose": "Inspection claim finalized OUT_OF_SCOPE; use count remained one."
-    },
-    {
-      "type": "GenLayer Transaction",
-      "url": "https://explorer-studio.genlayer.com/tx/0x6dd5a43fdecb3a98fb64e7ea6681ecd78dac735a1a7165aa0c76ff026f1f03c3",
-      "purpose": "Timeliness claim finalized UNDETERMINED / MAJORITY_DISAGREE; no state transition."
+      "url": "https://explorer-studio.genlayer.com/tx/0x90d39f5b430873a5c4a3068c4287da7ccb3cacbd2521cf81ff32aee74f5a3346",
+      "purpose": "Revised source deployment; StudioNet finalized, GenVM SUCCESS, consensus Accepted."
     },
     {
       "type": "Source revision",
-      "sha256": "58268fcc61c44c848498b10ad82046fcc8c02b8adc0a1ee8815d099f648fd9bc",
-      "deployed_normalized_text_sha256": "476a85dd7cfedec8773001f1efc768f621618dd5a25376ca4e5970ade2907d90",
-      "purpose": "Local source compared with GenLayer CLI code read after newline normalization."
+      "sha256": "61b99020f277ffd1d562807c3efad36322c7574cb2cb754b8eaf06e6022cc8a1",
+      "deployed_source_normalized_sha256": "429b2fe6551c37974f9edce0a648bfbe6af988a4f2a32e58ac86fa0a56470764",
+      "purpose": "CLI contract-code readback compared with the local source after terminal-newline normalization."
+    },
+    {
+      "type": "GenLayer Transaction",
+      "url": "https://explorer-studio.genlayer.com/tx/0x2d998b487738ef0d9a938785adbebfd90037c7432802d3a8d3bb2a03575ba1fe",
+      "purpose": "Supplier opened the frozen incident and structured lateness record; accepted.",
+      "status": "DECIDED_ACCEPTED"
+    },
+    {
+      "type": "GenLayer Transaction",
+      "url": "https://explorer-studio.genlayer.com/tx/0x3e8f526211a0e7afeb77420b7698d0d52fabbbd4fb15a0a6c124c93fe653b645",
+      "purpose": "Buyer confirmed the incident text and lateness; accepted.",
+      "status": "DECIDED_ACCEPTED"
+    },
+    {
+      "type": "GenLayer Transaction",
+      "url": "https://explorer-studio.genlayer.com/tx/0x20083acf75be103ef4bd2b133ff882535ebaf0c20b884e8200a42ba6e038e9ec",
+      "purpose": "Inspection claim filed and left pending before adjudication.",
+      "status": "DECIDED_ACCEPTED"
+    },
+    {
+      "type": "GenLayer Transaction",
+      "url": "https://explorer-studio.genlayer.com/tx/0x0e87e84a407d588ebb4838dc1e1baceb9d83efcbbbf4d8d505c6485488465f66",
+      "purpose": "Timeliness claim filed and left pending before adjudication.",
+      "status": "DECIDED_ACCEPTED"
+    },
+    {
+      "type": "GenLayer Transaction",
+      "url": "https://explorer-studio.genlayer.com/tx/0xc89794556551abaaed3216bfb2255f3c3a796cf93ff2f6817f77671c9fc9eca9",
+      "purpose": "Finalized UNDETERMINED / MAJORITY_DISAGREE; state unchanged.",
+      "status": "FINALIZED_UNDETERMINED_NO_VALIDATOR_MAJORITY"
     }
   ],
+  "previous_revision_archive": {
+    "manifest": "proof_manifest_before_revision.json",
+    "receipts": "evidence/receipts_before_revision.json",
+    "previous_contract_address": "0x4Fdfe7E7C0fd18D84c5A98F994Aa586409792eAb",
+    "previous_source_sha256": "58268fcc61c44c848498b10ad82046fcc8c02b8adc0a1ee8815d099f648fd9bc"
+  },
+  "network_attempt": {
+    "stage": "deployment submitted",
+    "tx": "0x90d39f5b430873a5c4a3068c4287da7ccb3cacbd2521cf81ff32aee74f5a3346",
+    "fee_quote_wei": "100000000000010352",
+    "max_fee_wei": "200000000000000000"
+  },
+  "local_checks": {
+    "genvm_lint": "PASS (3 checks; pinned runner unchanged)",
+    "schema": "PASS (11 methods; open_incident and confirm_incident take late_days; file_claim does not)",
+    "direct_tests": "PASS (9 tests in an isolated writable harness)"
+  },
   "initial_live_state": {
     "summary": {
       "order_id": "41",
       "uses_remaining": 1,
       "waiver_revision": 1
     },
+    "incident_id": "incident-order-41",
     "obligations": [
       {
         "id": "TIMELINESS",
@@ -349,89 +226,5 @@
         "enforceable": true
       }
     ]
-  },
-  "transactions": [
-    {
-      "stage": "open_incident",
-      "method": "open_incident",
-      "account": "footnote-independent-studionet",
-      "status": "DECIDED_ACCEPTED",
-      "tx": "0xd67a1b1179115024824bdd309324656be9f427b3961e5ff0877260ed94813f53",
-      "explorer_tx_url": "https://explorer-studio.genlayer.com/tx/0xd67a1b1179115024824bdd309324656be9f427b3961e5ff0877260ed94813f53"
-    },
-    {
-      "stage": "confirm_incident",
-      "method": "confirm_incident",
-      "account": "moment-grid-studionet",
-      "status": "DECIDED_ACCEPTED",
-      "tx": "0x6004b570f4e6d815d980777adab85a865e46fd1878d211f8afb4b11774f8d09d",
-      "explorer_tx_url": "https://explorer-studio.genlayer.com/tx/0x6004b570f4e6d815d980777adab85a865e46fd1878d211f8afb4b11774f8d09d"
-    },
-    {
-      "stage": "file_inspection_claim",
-      "method": "file_claim",
-      "account": "footnote-independent-studionet",
-      "status": "DECIDED_ACCEPTED",
-      "tx": "0x521ca83f752629463c073d44beb0efb07ae28d87c77e7470f7d405e8a03943d7",
-      "explorer_tx_url": "https://explorer-studio.genlayer.com/tx/0x521ca83f752629463c073d44beb0efb07ae28d87c77e7470f7d405e8a03943d7"
-    },
-    {
-      "stage": "file_timeliness_claim",
-      "method": "file_claim",
-      "account": "footnote-independent-studionet",
-      "status": "DECIDED_ACCEPTED",
-      "tx": "0x173f4a27b069a335341082e3f6865b1dc91497e12af6ee5c86c0b575cddd5e91",
-      "explorer_tx_url": "https://explorer-studio.genlayer.com/tx/0x173f4a27b069a335341082e3f6865b1dc91497e12af6ee5c86c0b575cddd5e91"
-    },
-    {
-      "stage": "adjudicate_inspection",
-      "method": "adjudicate_claim",
-      "account": "moment-grid-studionet",
-      "status": "FINALIZED_ACCEPTED",
-      "tx": "0x1774c8fa095b8663b0ad54490e06c4701ffd7058c16ec7c4e76312fd009b018d",
-      "explorer_tx_url": "https://explorer-studio.genlayer.com/tx/0x1774c8fa095b8663b0ad54490e06c4701ffd7058c16ec7c4e76312fd009b018d"
-    },
-    {
-      "stage": "adjudicate_timeliness",
-      "method": "adjudicate_claim",
-      "account": "moment-grid-studionet",
-      "status": "FINALIZED_UNDETERMINED_NO_VALIDATOR_MAJORITY",
-      "tx": "0x6dd5a43fdecb3a98fb64e7ea6681ecd78dac735a1a7165aa0c76ff026f1f03c3",
-      "error": "[genlayer-js] initializeConsensusSmartContract() is deprecated and will be removed in a future release. The consensus contract is now resolved from the static chain definition.\n- Calling write method adjudicate_claim on contract at 0x4Fdfe7E7C0fd18D84c5A98F994Aa586409792eAb...\n\nFee deposit: 388089600010352 wei (~0.000388089600010352 GEN)\n\nWrite Transaction Hash:\n0x6dd5a43fdecb3a98fb64e7ea6681ecd78dac735a1a7165aa0c76ff026f1f03c3\n\nError:\nError: Write 0x6dd5a43fdecb3a98fb64e7ea6681ecd78dac735a1a7165aa0c76ff026f1f03c3 transaction was decided as UNDETERMINED (no validator majority); leader execution result: FINISHED_WITH_RETURN.\n    at assertSuccessfulExecution (file:///C:/Users/User/Desktop/Genlayer%20apps/waiver-register/artifacts/compat-cli/node_modules/genlayer/dist/index.js:62832:9)\n    at WriteAction.write (file:///C:/Users/User/Desktop/Genlayer%20apps/waiver-register/artifacts/compat-cli/node_modules/genlayer/dist/index.js:63090:7)\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async Command.<anonymous> (file:///C:/Users/User/Desktop/Genlayer%20apps/waiver-register/artifacts/compat-cli/node_modules/genlayer/dist/index.js:63380:5)\n\n× Error during write operation\n",
-      "consensus_result": "MAJORITY_DISAGREE",
-      "votes_committed": 5,
-      "votes_revealed": 5,
-      "explorer_tx_url": "https://explorer-studio.genlayer.com/tx/0x6dd5a43fdecb3a98fb64e7ea6681ecd78dac735a1a7165aa0c76ff026f1f03c3"
-    }
-  ],
-  "final_live_state": {
-    "summary": {
-      "order_id": "41",
-      "uses_remaining": 1,
-      "waiver_revision": 1
-    },
-    "claim": {
-      "id": "timeliness-claim",
-      "incident_id": "incident-order-41",
-      "order_id": "41",
-      "obligation_id": "TIMELINESS",
-      "claim_text": "The courier shifted pickup to a later slot; delivery arrived one day behind schedule.",
-      "late_days": 1,
-      "status": "PENDING",
-      "verdict": "",
-      "supporting_passage": "",
-      "discharged": false
-    },
-    "timeliness_enforceable": true,
-    "inspection_enforceable": true
-  },
-  "live_abi_schema": {
-    "status": "PASS",
-    "network": "studionet",
-    "contract_address": "0x4Fdfe7E7C0fd18D84c5A98F994Aa586409792eAb",
-    "constructor_parameters": 11,
-    "methods": 11,
-    "write_methods": 6,
-    "view_methods": 5
   }
 }

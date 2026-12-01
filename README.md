@@ -1,75 +1,66 @@
 # Waiver Register
 
-A buyer can excuse one specified breach without waiving another obligation on the same order. GenLayer validators independently assess whether the jointly agreed incident evidence fits the written exception. Contract code owns parties, order and obligation IDs, expiry, numeric lateness, immutable revisions, replay protection, and atomic one-use settlement.
+A buyer can excuse one specified breach without waiving another obligation on the same order. GenLayer validators independently assess whether jointly agreed incident evidence fits the written exception. Contract code binds the parties, order and obligation IDs, expiry, confirmed lateness, immutable revisions, replay protection, and one-use settlement.
 
 ## Featured order 41
 
 Waiver: “For order 41, we will accept one delivery up to two days late when the carrier reschedules collection. All inspection requirements still apply.”
 
-| Observed StudioNet step | Timeliness obligation | Inspection obligation | Uses left | Result |
-|---|---|---|---:|---|
-| Initial read | Enforceable | Enforceable | 1 | Verified |
-| Inspection claim | Enforceable | Enforceable | 1 | `OUT_OF_SCOPE`, finalized |
-| Timeliness claim | Enforceable | Enforceable | 1 | Finalized `UNDETERMINED`; claim remains pending |
-| Later qualifying delivery | Not run | Not run | 1 | Stopped after no-majority receipt; no retry |
+| Observed StudioNet step | Claim state | Uses left | Result |
+|---|---|---:|---|
+| Deployment | Source verified | 1 | Finalized, GenVM success, consensus accepted |
+| Joint incident record | Confirmed by both parties | 1 | Accepted writes |
+| Inspection claim | Pending | 1 | Adjudication finalized `UNDETERMINED / MAJORITY_DISAGREE` |
+| Timeliness claim | Not adjudicated | 1 | Stopped after the no-majority receipt |
+| Later qualifying delivery | Not run | 1 | No transaction sent |
 
-The agreed facts say the courier moved collection, delivery arrived one day late, and inspection documentation was missing. “The courier shifted pickup to a later slot” paraphrases “carrier reschedules collection.” The live inspection case returned `OUT_OF_SCOPE` with the exact passage “All inspection requirements still apply.” The timeliness case did not reach a verdict: its receipt finalized `UNDETERMINED` with `MAJORITY_DISAGREE`. The pending claim remained undisclosed, both duties stayed enforceable, and the use count stayed at one. The expected one-use timeliness discharge and later exhausted-use denial are covered by direct tests but are not claimed as live results.
-
-## Two-minute local reproduction
-
-Requires Python, pytest, genlayer-py, genlayer-test, and genvm-linter. The local direct-test reproduction uses the versions installed for the verified run. From this folder, run:
-
-    python -m pip install genlayer-py==0.18.0 genlayer-test==0.29.2 genvm-linter==0.11.1rc2 pytest
-    genvm-lint check contracts/waiver_register.py --json
-    python -m pytest -q tests/direct
-    python demo.py
-
-Direct mode runs leader logic and deterministic state transitions. The language-model result is mocked for repeatable local tests; this does not prove validator consensus or a network deployment.
+The incident records one day of lateness, the moved courier collection, and missing inspection paperwork. The inspection adjudication transaction finalized with two `AGREE` and three `DISAGREE` validator votes. The leader execution succeeded, but the validators did not reach a majority. A readback confirms the inspection claim remains `PENDING`, both obligations remain enforceable, and the one-use balance remains one. The saved receipt does not expose validator-level rationales.
 
 ## Contract interface
 
-- The constructor freezes buyer, supplier, order, timeliness and inspection obligation IDs, waiver text, expiry, two-day limit, and one maximum use. The deploying sender must be the named buyer.
-- open_incident stores immutable facts and their hash. The other party confirms the exact text with confirm_incident.
-- file_claim binds a fresh claim ID to the frozen incident, order, obligation, and waiver revision. Pending claims reserve no capacity.
-- adjudicate_claim checks expiry, revision, jointly attested facts, structured lateness, and replay state. Validators independently rerun the substance judgment. The verdict and any one-use decrement commit in one transaction.
-- close_claim releases an abandoned pending claim. Any later adjudication fails. A buyer revision creates a new immutable record; claims against older text fail as stale.
-- get_summary, get_claim, get_incident, get_waiver_revision, and is_obligation_enforceable are read-only views.
+- The constructor freezes the buyer, supplier, order, obligation IDs, waiver text, expiry, two-day limit, and one maximum use. The named buyer must deploy it.
+- `open_incident` freezes the shared facts and structured `late_days` value. `confirm_incident` requires the other party to confirm both values exactly.
+- `file_claim` binds a fresh claim ID to the incident, order, obligation, and waiver revision. Claim filers cannot supply or reduce lateness.
+- `adjudicate_claim` checks expiry, revision, joint confirmation, lateness, and replay state. Validators independently assess the proposed result and its exact cited passages. Valid quote wording can differ. A covered result and one-use decrement commit in one transaction.
+- `get_summary` reports the register-wide terms. `is_obligation_enforceable(incident_id, obligation_id)` reports incident-scoped enforceability.
 
-## Network proof status
+## Local checks
 
-The pinned runner is `py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6`. The deployed address is [0x4Fdfe7E7C0fd18D84c5A98F994Aa586409792eAb](https://explorer-studio.genlayer.com/address/0x4Fdfe7E7C0fd18D84c5A98F994Aa586409792eAb) on StudioNet (chain ID 61999). The Explorer page was opened and showed this exact address, the deployment transaction, `FINALIZED`, GenVM `SUCCESS`, and consensus `Accepted`. The deployment transaction is [0x03f305629420fb88e10224f7cccc006dca3b516e0ef1d73beb67071742c998b4](https://explorer-studio.genlayer.com/tx/0x03f305629420fb88e10224f7cccc006dca3b516e0ef1d73beb67071742c998b4).
+- GenVM lint and SDK validation: passed (3 checks) with the pinned runner.
+- ABI schema: passed; 11 methods, with `late_days` confirmed at incident open/confirm and removed from `file_claim`.
+- Direct tests: 9 passed in an isolated test harness. The harness keeps the test plugin’s automatic artifact cleanup away from the project’s compatibility CLI bundle.
+- Source readback: exact match after normalizing terminal newlines.
+- `python verify_evidence.py`: read-only manifest/source check.
 
-The local source revision is SHA-256 `58268fcc61c44c848498b10ad82046fcc8c02b8adc0a1ee8815d099f648fd9bc`. `genlayer code` readback matches the local contract text after newline normalization, and the live schema exposes 11 methods, six writes, five views, and the expected 11 constructor arguments. The initial `get_summary` read showed order `41`, revision `1`, both obligations enforceable, and one use.
+The integration suite was not rerun in this revision. A previous run under Python 3.14.2 failed during the prerelease GenLayer SDK import, before scenarios started.
 
-The live sequence opened the jointly confirmed incident and filed both claims. [Inspection adjudication](https://explorer-studio.genlayer.com/tx/0x1774c8fa095b8663b0ad54490e06c4701ffd7058c16ec7c4e76312fd009b018d) finalized successfully as `OUT_OF_SCOPE`; before/after reads show one use remains and both obligations remain enforceable. [Timeliness adjudication](https://explorer-studio.genlayer.com/tx/0x6dd5a43fdecb3a98fb64e7ea6681ecd78dac735a1a7165aa0c76ff026f1f03c3) finalized `UNDETERMINED` with `MAJORITY_DISAGREE`: five votes were revealed, three `DISAGREE` and two `IDLE`. State reads confirm the claim remains `PENDING`, both obligations remain enforceable, and one use remains. The later-delivery live write was not sent. The receipt and state reads are preserved in `proof_manifest.json` and `evidence/receipts.json`; the transaction was not retried or appealed.
+## Network proof
 
-The fee-aware CLI 0.40.3 was used with the existing development wallets. The CLI initially encoded numeric-looking string arguments as integers; that finalized constructor error is preserved in the attempt history. The local compatibility CLI parser was adjusted for quoted JSON strings before the successful deployment. No private keys were exported. Stable direct mode passes six tests. The v0.6 prerelease `gltest` stack fails during GenLayer stdlib import under Python 3.14.2 before tests run; the live transaction sequence therefore used the CLI and existing wallet store.
+Pinned runner: `py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6`.
 
-Run `python verify_evidence.py` for read-only source-hash and deployment-manifest checks. It submits no transactions.
+The revised deployment is on StudioNet, chain ID 61999. [GenLayer Explorer Contract](https://explorer-studio.genlayer.com/address/0xE7B027ac1e4830F78Da5903Bb0ae5006838A18B5) opens this exact contract address and shows its deployment as finalized, GenVM successful, and accepted. The separate [deployment transaction](https://explorer-studio.genlayer.com/tx/0x90d39f5b430873a5c4a3068c4287da7ccb3cacbd2521cf81ff32aee74f5a3346) is finalized and accepted.
 
-## Draft Portal fields: Builder → Intelligent Contracts
+Local source SHA-256: `61b99020f277ffd1d562807c3efad36322c7574cb2cb754b8eaf06e6022cc8a1`. The normalized deployed-code readback SHA-256 is `429b2fe6551c37974f9edce0a648bfbe6af988a4f2a32e58ac86fa0a56470764`.
+
+Accepted incident and claim writes are recorded in `proof_manifest.json` and `evidence/receipts.json`. The [inspection adjudication transaction](https://explorer-studio.genlayer.com/tx/0xc89794556551abaaed3216bfb2255f3c3a796cf93ff2f6817f77671c9fc9eca9) finalized `UNDETERMINED / MAJORITY_DISAGREE`. The transaction was not retried or appealed. Timeliness coverage and exhausted-use denial remain unverified live scenarios.
+
+The prior deployment and all eight prior receipt records are preserved in `proof_manifest_before_revision.json` and `evidence/receipts_before_revision.json`.
+
+## Submission draft — Builder → Intelligent Contracts
 
 - Title: Waiver Register
 - Summary: A one-use buyer exception with jointly agreed facts and obligation-level discharge.
 - Problem: A buyer may excuse one delivery breach without excusing another obligation on the same shipment.
-- GenLayer judgment: Do the named obligation and agreed incident facts fit the written exception?
-- Deterministic enforcement: Parties, order and obligation binding, immutable revisions, deadlines, structured lateness, replay rules, closure, and atomic use count.
-- Evidence — GenLayer Explorer Contract: `https://explorer-studio.genlayer.com/address/0x4Fdfe7E7C0fd18D84c5A98F994Aa586409792eAb` (separate typed entry; StudioNet address verified).
-- Evidence — deployment transaction: `https://explorer-studio.genlayer.com/tx/0x03f305629420fb88e10224f7cccc006dca3b516e0ef1d73beb67071742c998b4`.
-- Evidence — source revision: SHA-256 `58268fcc61c44c848498b10ad82046fcc8c02b8adc0a1ee8815d099f648fd9bc`.
-- Evidence — decisive live transaction: inspection denial above; timeliness adjudication ended `UNDETERMINED` and remains pending. Do not describe it as a successful `COVERED` result.
-- Status: Draft only; no Portal submission.
+- GenLayer judgment: Do the named obligation and jointly agreed incident facts fit the written exception?
+- Deterministic enforcement: Party and order binding, incident-scoped obligations, agreed lateness, immutable revisions, expiry, replay rules, and atomic use count.
+- Evidence — **GenLayer Explorer Contract**: <https://explorer-studio.genlayer.com/address/0xE7B027ac1e4830F78Da5903Bb0ae5006838A18B5>
+- Evidence — deployment transaction: <https://explorer-studio.genlayer.com/tx/0x90d39f5b430873a5c4a3068c4287da7ccb3cacbd2521cf81ff32aee74f5a3346>
+- Evidence — source revision: SHA-256 `61b99020f277ffd1d562807c3efad36322c7574cb2cb754b8eaf06e6022cc8a1`.
+- Evidence — adjudication: [finalized no-majority transaction](https://explorer-studio.genlayer.com/tx/0xc89794556551abaaed3216bfb2255f3c3a796cf93ff2f6817f77671c9fc9eca9); record it as `UNDETERMINED / MAJORITY_DISAGREE`.
+- Status: Draft only. No Portal submission has been made.
 
-## Independent review handoff
+## Next readiness gate
 
-Independent review handoff — keep readiness separate:
+Technical deployment and source verification pass. High-confidence submission readiness still requires a reviewed response to the live validator disagreement, a fresh deployment if the contract changes, and accepted live evidence for inspection denial, timeliness coverage, and exhausted-use denial. Keep the current receipt as the failed first attempt; do not retry or appeal it.
 
-- Technical: local lint, schema, and six stable direct tests pass; deployment and source are verified. The timeliness live adjudication had no validator majority, so the covered path is not live-verified.
-- Distinctiveness: assess the obligation-scoped exception and jointly frozen evidence against close same-week mechanisms, including MatchRight, without treating this prototype distinction as an award claim.
-- Evidence: the direct contract Explorer link and an on-chain `OUT_OF_SCOPE` result are verified; the timeliness receipt is an actual finalized no-majority outcome; the exhausted-use live scenario was not run.
-
-Review the pinned runner warning, fee budget and estimate handling, sender APIs, validator independence and quote comparison, atomicity under consensus, replay semantics across incidents, and exhausted-use denial. Key invariant: only a validator-agreed `COVERED` result on the current waiver revision and an undisclosed incident can discharge its named obligation and consume one use atomically.
-
-## Limitations
-
-Local lint, ABI/schema validation, syntax parsing, and all six stable direct transition tests pass. The v0.6 prerelease direct suite fails during runner setup under Python 3.14.2. In the live run, inspection returned `OUT_OF_SCOPE`, but timeliness finalized `UNDETERMINED` with no validator majority; therefore the covered and later-exhausted-use live paths remain unverified. Earlier deployment failures and the successful deployment receipt are preserved in the manifest and receipt file.
+For a later source revision, first obtain design confirmation. Then update the contract and tests, run lint/schema/direct checks, scan the complete public payload for secrets, deploy once to StudioNet, verify its Explorer contract entry and source readback, and run the ordered live scenarios once. Add the direct Explorer Contract URL as a separate typed evidence entry. Keep final Portal submission for the user.

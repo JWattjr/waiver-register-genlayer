@@ -189,14 +189,14 @@ def test_studionet_ordered_live_scenarios():
 
     supplier_contract = contract.connect(supplier)
     incident_id = "incident-order-41"
-    submit_write(client, supplier_contract, supplier, "open_incident", [incident_id, FACTS], manifest)
-    submit_write(client, contract, buyer, "confirm_incident", [incident_id, FACTS], manifest)
+    submit_write(client, supplier_contract, supplier, "open_incident", [incident_id, FACTS, 1], manifest)
+    submit_write(client, contract, buyer, "confirm_incident", [incident_id, FACTS, 1], manifest)
     submit_write(client, supplier_contract, supplier, "file_claim",
                  ["inspection-claim", incident_id, "41", "INSPECTION",
-                  "Inspection paperwork was not supplied.", 1], manifest)
+                  "Inspection paperwork was not supplied."], manifest)
     submit_write(client, supplier_contract, supplier, "file_claim",
                  ["timeliness-claim", incident_id, "41", "TIMELINESS",
-                  "The courier shifted the pickup to a later slot; delivery arrived one day behind schedule.", 1], manifest)
+                  "The courier shifted the pickup to a later slot; delivery arrived one day behind schedule."], manifest)
 
     inspection = manifest["live_scenarios"]["inspection_out_of_scope"]
     inspection["before_read"] = state_snapshot(contract, incident_id, "inspection-claim")
@@ -223,11 +223,11 @@ def test_studionet_ordered_live_scenarios():
 
     later_id = "incident-later-delivery"
     later_facts = "For the separately identified later shipment, the courier moved collection to a later slot. It arrived one day after its scheduled date. Inspection records were attached."
-    submit_write(client, supplier_contract, supplier, "open_incident", [later_id, later_facts], manifest)
-    submit_write(client, contract, buyer, "confirm_incident", [later_id, later_facts], manifest)
+    submit_write(client, supplier_contract, supplier, "open_incident", [later_id, later_facts, 1], manifest)
+    submit_write(client, contract, buyer, "confirm_incident", [later_id, later_facts, 1], manifest)
     submit_write(client, supplier_contract, supplier, "file_claim",
                  ["later-qualifying-claim", later_id, "41", "TIMELINESS",
-                  "The courier rescheduled pickup and the delivery arrived one day late.", 1], manifest)
+                  "The courier rescheduled pickup and the delivery arrived one day late."], manifest)
 
     exhausted = manifest["live_scenarios"]["later_delivery_exhausted_use"]
     exhausted["before_read"] = {"summary": summary(contract),
