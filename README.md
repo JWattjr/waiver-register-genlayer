@@ -46,6 +46,15 @@ Accepted incident and claim writes are recorded in `proof_manifest.json` and `ev
 
 The prior deployment and all eight prior receipt records are preserved in `proof_manifest_before_revision.json` and `evidence/receipts_before_revision.json`.
 
+## Distinctiveness comparison
+
+The build brief names MatchRight as a close comparator and locates this prototype's proposed distinction in the state it preserves: which obligation remains enforceable and how many waiver uses remain. That is a brief-level comparison; this package does not claim an independent source-code audit of MatchRight.
+
+The closest local portfolio overlap is `parametric-coverage-pool`: both assess incident evidence. Its mechanism centers underwriter shares, premiums, multiple policies, and aggregate collateral; Waiver Register has no pooled capital or payout and changes only a named obligation's enforceability under a bounded one-use waiver.
+
+The same-week `calibrated-forecast-pool` uses sealed forecasts and score-based allocation from a fixed pot. Waiver Register has no stake pot or forecast scoring; it resolves jointly confirmed incident facts against a named obligation.
+
+Semantic evidence assessment is shared infrastructure, not the claimed distinction. This is a local mechanism comparison, not an ecosystem-wide novelty finding or a points prediction.
 ## Submission draft — Builder → Intelligent Contracts
 
 - Title: Waiver Register
