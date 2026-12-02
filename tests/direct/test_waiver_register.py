@@ -25,7 +25,9 @@ def rig(direct_vm, direct_deploy, direct_alice, direct_bob, direct_charlie, monk
     direct_vm.sender = direct_alice
     contract = direct_deploy("contracts/waiver_register.py", direct_alice, direct_bob, ORDER,
         "TIMELINESS", "Delivery arrives by the due date.", "INSPECTION",
-        "Inspection records accompany the shipment.", WAIVER, EXPIRY, 2, 1)
+        "Inspection records accompany the shipment.", WAIVER, "WAIVABLE",
+        "when the carrier reschedules collection", "PRESERVED",
+        "All inspection requirements still apply.", EXPIRY, 2, 1)
     import genlayer.gl as sdk
     def prompt(text, **kwargs):
         payload, _ = json.JSONDecoder().raw_decode(text[text.index("{"):])
@@ -66,6 +68,8 @@ def test_featured_ordered_walkthrough(rig):
     file(rig, "timeliness-claim")
     assert json.loads(contract.get_claim("inspection-claim"))["status"] == "PENDING"
     assert json.loads(contract.get_claim("timeliness-claim"))["status"] == "PENDING"
+    assert "late_days" not in json.loads(contract.get_claim("timeliness-claim"))
+    assert json.loads(contract.get_incident("incident-1"))["late_days"] == 1
     assert contract.get_summary()["uses_remaining"] == 1
     vm.sender = buyer
     contract.adjudicate_claim("inspection-claim")
@@ -101,7 +105,9 @@ def test_wrong_signer_order_expiry_boundary_replay_and_stale_revision(rig):
     contract, vm, buyer, supplier, stranger = rig
     vm.sender = supplier
     with vm.expect_revert("only buyer"):
-        contract.revise_waiver(WAIVER, EXPIRY, 2, 1)
+        contract.revise_waiver(WAIVER, EXPIRY, 2, 1, "WAIVABLE",
+                               "when the carrier reschedules collection", "PRESERVED",
+                               "All inspection requirements still apply.")
 
     add_incident(rig)
     with vm.expect_revert("order does not match"):
@@ -114,9 +120,55 @@ def test_wrong_signer_order_expiry_boundary_replay_and_stale_revision(rig):
     vm.warp("2026-01-01T00:00:00Z")
     sdk.message_raw["datetime"] = "2026-01-01T00:00:00Z"
     vm.sender = buyer
-    contract.revise_waiver(WAIVER + " Revised.", EXPIRY, 2, 1)
+    contract.revise_waiver(WAIVER + " Revised.", EXPIRY, 2, 1, "WAIVABLE",
+                           "when the carrier reschedules collection", "PRESERVED",
+                           "All inspection requirements still apply.")
     with vm.expect_revert("stale claim"):
         contract.adjudicate_claim("expires")
+
+def test_preserved_scope_denies_without_nondeterministic_call(rig, monkeypatch):
+    import genlayer.gl as sdk
+    contract, vm, buyer, _, _ = rig
+    add_incident(rig)
+    file(rig, "inspection-claim", obligation="INSPECTION", text="Inspection paperwork was not provided.")
+
+    def forbidden_prompt(*args, **kwargs):
+        pytest.fail("preserved obligations must be denied before validator execution")
+
+    monkeypatch.setattr(sdk.nondet, "exec_prompt", forbidden_prompt)
+    vm.sender = buyer
+    contract.adjudicate_claim("inspection-claim")
+    record = json.loads(contract.get_claim("inspection-claim"))
+    assert record["verdict"] == "OUT_OF_SCOPE"
+    assert record["supporting_passage"] == "All inspection requirements still apply."
+    assert contract.get_summary()["uses_remaining"] == 1
+    assert contract.is_obligation_enforceable("incident-1", "INSPECTION")
+
+
+def test_exhausted_use_denies_before_nondeterministic_call(rig, monkeypatch):
+    import genlayer.gl as sdk
+    contract, vm, buyer, _, _ = rig
+    add_incident(rig, "first")
+    file(rig, "first-claim", incident="first")
+    vm.sender = buyer
+    contract.adjudicate_claim("first-claim")
+    assert contract.get_summary()["uses_remaining"] == 0
+
+    add_incident(rig, "later", facts="A separate delivery arrived one day late after the courier rescheduled collection.")
+    file(rig, "later-claim", incident="later")
+
+    def forbidden_prompt(*args, **kwargs):
+        pytest.fail("an exhausted waiver must be denied before validator execution")
+
+    monkeypatch.setattr(sdk.nondet, "exec_prompt", forbidden_prompt)
+    vm.sender = buyer
+    contract.adjudicate_claim("later-claim")
+    record = json.loads(contract.get_claim("later-claim"))
+    assert record["verdict"] == "OUT_OF_SCOPE"
+    assert record["supporting_passage"] == "when the carrier reschedules collection"
+    assert contract.get_summary()["uses_remaining"] == 0
+    assert contract.is_obligation_enforceable("later", "TIMELINESS")
+
 
 def test_closed_claim_late_result_does_not_reserve_or_spend(rig):
     contract, vm, buyer, supplier, _ = rig
@@ -147,7 +199,10 @@ def test_numeric_lateness_is_deterministic_and_cannot_spend(rig):
     file(rig, "three-days")
     vm.sender = buyer
     contract.adjudicate_claim("three-days")
-    assert json.loads(contract.get_claim("three-days"))["verdict"] == "OUT_OF_SCOPE"
+    record = json.loads(contract.get_claim("three-days"))
+    assert record["verdict"] == "OUT_OF_SCOPE"
+    assert "late_days" not in record
+    assert record["supporting_passage"] == "when the carrier reschedules collection"
     assert contract.get_summary()["uses_remaining"] == 1
 
 

@@ -80,7 +80,8 @@ def main() -> int:
         "deploy", "--contract", str(source), "--args",
         BUYER, SUPPLIER, '\"41\"', "TIMELINESS", "Delivery arrives by the due date.",
         "INSPECTION", "Inspection records accompany the shipment.", waiver,
-        "1798761600", "2", "1", "--max-fee", "0.2gen",
+        "WAIVABLE", "when the carrier reschedules collection", "PRESERVED",
+        "All inspection requirements still apply.", "1798761600", "2", "1", "--max-fee", "0.2gen",
     ]
     process = subprocess.Popen(cli_prefix + args, cwd=ROOT, stdout=subprocess.PIPE,
                                stderr=subprocess.STDOUT, text=True, encoding="utf-8",

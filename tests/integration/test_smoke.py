@@ -175,7 +175,9 @@ def test_studionet_ordered_live_scenarios():
 
     contract_address = deploy_and_record(factory, client, buyer, [
         buyer.address, supplier.address, "41", "TIMELINESS", "Delivery arrives by the due date.",
-        "INSPECTION", "Inspection records accompany the shipment.", WAIVER, EXPIRY, 2, 1
+        "INSPECTION", "Inspection records accompany the shipment.", WAIVER,
+        "WAIVABLE", "when the carrier reschedules collection", "PRESERVED",
+        "All inspection requirements still apply.", EXPIRY, 2, 1
     ], manifest)
     contract = factory.build_contract(contract_address, account=buyer)
 
